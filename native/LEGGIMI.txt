@@ -12,7 +12,8 @@ in stile C64. Il gioco originale resta giocabile cosi' com'e'.
 
 COSA SERVE
 ----------
-- Windows 10 o 11 a 64 bit
+- Windows 10 o 11 a 64 bit, oppure Linux x86-64 (Ubuntu 22.04, Debian 12,
+  Mint 21, Fedora 35 o piu' recenti)
 - la TUA copia originale del gioco su nastro, in formato .tap
   (questo pacchetto NON contiene alcun dato del gioco)
 
@@ -20,7 +21,7 @@ COSA SERVE
 COME SI GIOCA
 -------------
 1. Estrai la cartella dove vuoi (anche su una chiavetta USB).
-2. Avvia avventura1.exe.
+2. Avvia avventura1.exe (su Linux: ./avventura1, oppure doppio clic).
 3. Clicca "FORNISCI COPIA (.TAP)" e scegli il file .tap,
    oppure trascina il file .tap sulla finestra.
 4. Parte con l'Espansione; con "VERSIONE" puoi scegliere "Originale".
@@ -61,7 +62,7 @@ L'ESPANSIONE
 
 SALVATAGGI E DATI (VERSIONE PORTABLE)
 -------------------------------------
-Tutto viene scritto nella cartella "dati" accanto a avventura1.exe:
+Tutto viene scritto nella cartella "dati" accanto all'eseguibile:
   dati\config.ini ...... opzioni
   dati\gioco.bin ....... dati ricavati dalla tua copia .tap
   dati\saves\ .......... avventure salvate sul "nastro virtuale"
@@ -69,6 +70,14 @@ Per spostare il gioco con i salvataggi basta copiare la cartella.
 Non distribuire la cartella "dati": contiene dati del gioco originale.
 La cartella "mods" contiene l'Espansione: solo codice nuovo del progetto,
 che funziona unicamente con la copia originale del gioco.
+
+
+LINUX
+-----
+L'eseguibile contiene gia' tutto il necessario: usa il server grafico
+(X11 o Wayland) e l'audio (PulseAudio, PipeWire o ALSA) del sistema.
+Se la cartella e' su una chiavetta, deve poter essere scritta e il file
+deve restare eseguibile (chmod +x avventura1).
 
 
 NOTE SULLA BETA

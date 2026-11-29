@@ -27,6 +27,9 @@ target_include_directories(avventura1 PRIVATE src)
 target_link_libraries(avventura1 PRIVATE SDL3::SDL3-static)
 if(MINGW)
   target_link_options(avventura1 PRIVATE -static -static-libgcc -static-libstdc++)
+elseif(UNIX AND NOT APPLE)
+  # Linux: C++ incluso nell'eseguibile; X11, Wayland e audio li carica SDL all'avvio
+  target_link_options(avventura1 PRIVATE -static-libgcc -static-libstdc++)
 endif()
 endif()
 
