@@ -1,5 +1,7 @@
 # Avventura 1 (fantasy) – Recomp
 
+![Avventura 1 (fantasy) Recomp](docs/cover.png)
+
 Il gioco per Commodore 64 *Avventura 1 (fantasy)* di A. Castellari ricompilato come **app nativa per PC**
 (Windows e Linux). Comprende l'**Espansione**, una mod originale del progetto in stile C64, e gli strumenti
 di reverse engineering usati per realizzarla.
@@ -107,7 +109,7 @@ tools/
   selftest.js     test del motore JS
   checklen.js     controlla che i testi delle mod stiano nei 39 caratteri
   gen_font.js     genera il font C64 per l'app nativa
-  art/            generatore delle illustrazioni del pannello
+  art/            generatore delle illustrazioni del pannello e della copertina (cover.js)
   linux/          compilazione per Linux in Docker (Ubuntu 22.04)
 annotations/
   avventura1.ann  etichette, commenti e regioni (solo metadati nostri)
