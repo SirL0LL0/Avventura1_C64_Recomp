@@ -1,6 +1,6 @@
 # Studio per l'espansione di Avventura 1
 
-Branch di lavoro: `mod/espansione`. Il gioco originale resta invariato su `main`.
+L'Espansione è su `main` ed è la versione predefinita dell'app; il gioco originale resta invariato e selezionabile nel launcher.
 
 Questo documento descrive come funziona il gioco, ricavato dal listato decompilato (`build/avventura1.bas`,
 che si genera dalla propria copia), e propone come ampliarlo **seguendo le regole che il gioco già usa**.
@@ -8,7 +8,7 @@ I numeri di riga sono quelli del listato decompilato.
 
 ---
 
-## 0. Stato del lavoro (branch `mod/espansione`, solo PC)
+## 0. Stato del lavoro (versione 0.2.0-beta, Windows e Linux)
 
 | Parte | Stato |
 |-------|-------|
