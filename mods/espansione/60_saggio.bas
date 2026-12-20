@@ -80,8 +80,9 @@
 9336 UH=1:DN=DN+1500:UP=UP+2:POKE 56832,7:MP$="montagne del tuono":POKE 56834,1:PRINT "{clr}{lgrn}Le pecore sono salve !{wht}":PRINT "{down}I pastori ti pagano £ 1500 e ti":PRINT "regalano 2 pani elfici al formaggio.":GOSUB 160:GOSUB 4580:GOTO 9220
 ' --- gli oggetti della scheda (riga 460 originale): anche la miscela
 9375 IF UZ=1 THEN PRINT "la Miscela al 2000% (viaggi x2)"
-9376 K0=KA+KT+KF+KS+UZ:IF K0=0 THEN PRINT "Nessuno"
-9377 GOTO 470
+9376 IF UL=1 THEN PRINT "la Lanterna lunare"
+9377 K0=KA+KT+KF+KS+UZ+UL:IF K0=0 THEN PRINT "Nessuno"
+9378 GOTO 470
 ' --- la caccia (riga 760 originale): con la miscela meta' degli incontri sparisce
 9380 POKE 56832,3:MP$=LA$:POKE 56834,1:TK=TK+1:PRINT "{clr}Stai dirigendoti verso":PRINT "{down}";LB$:FU=0:IM$="":NM$=""
 9381 IF UZ=1 AND RND(0)<.5 THEN PRINT "{down}{yel}La miscela al 2000% ti fa volare:":PRINT "nessuno riesce a fermarti !{wht}":GOTO 780

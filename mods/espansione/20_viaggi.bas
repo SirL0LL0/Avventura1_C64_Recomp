@@ -9,14 +9,15 @@
 !HOOK 680 GOTO 7605
 !HOOK 3430 GOTO 7695
 ' --- le offerte della taverna (riga 560 originale, con la terza a sorte)
-7590 UV=0:IF INT(2*RND(0))=0 THEN UV=INT(4*RND(0))+1
-7591 PRINT "{clr}{up}{rvon}* 1 *{rvof} Un ";LA$;" che":PRINT "vive presso ";LB$:PRINT "terrorizza gli abitanti della regione ;":PRINT "taglia di {rvon}{yel}£";A9;"{left}{wht}{rvof} a chi lo uccidera'.":GOSUB 50:GOSUB 570:IF UV>0 THEN ON UV GOTO 7595,7596,7597,7598
+7590 UV=0:IF INT(2*RND(0))=0 THEN UV=INT(5*RND(0))+1
+7591 PRINT "{clr}{up}{rvon}* 1 *{rvof} Un ";LA$;" che":PRINT "vive presso ";LB$:PRINT "terrorizza gli abitanti della regione ;":PRINT "taglia di {rvon}{yel}£";A9;"{left}{wht}{rvof} a chi lo uccidera'.":GOSUB 50:GOSUB 570:IF UV>0 THEN ON UV GOTO 7595,7596,7597,7598,7599
 7592 PRINT "{down}{rvon}* 3 *{rvof} Sta' per partire la Carovana":PRINT "che tutti i mesi si reca nella favolosa":PRINT "citta' di {rvon}{lgrn}Babbakesch{rvof}{wht} ,dove vengono fab-":PRINT "bricate armi e oggetti magici !":GOSUB 50:GOTO 620
 7595 PRINT "{down}{rvon}{lgrn}* 3 *{rvof}{wht} Parte una carovana di mercanti":PRINT "per {lgrn}Kho{wht}, villaggio ai bordi della":PRINT "giungla dove sorge il Tempio di LYSS.":PRINT "Due settimane di cammino.":GOSUB 50:GOTO 620
 7596 PRINT "{down}{rvon}{yel}* 3 *{rvof}{wht} Una nave mercantile salpa per":PRINT "{yel}Kebir{wht}, la citta' del Sultano: Arena e":PRINT "gran mercato: £ 400 o lavori a bordo,":PRINT "due settimane di mare.":GOSUB 50:GOTO 620
 7597 PRINT "{down}{rvon}{lblu}* 3 *{rvof}{wht} Fratello Anselmo, un pellegrino,":PRINT "cerca una scorta fino al Tempio di LYSS":PRINT "a Kho: 3 settimane, compenso £ 800.":GOSUB 50:GOTO 620
 7598 PRINT "{down}{rvon}{pur}* 3 *{rvof}{wht} Un vecchio saggio delle":PRINT "{pur}Montagne del Tuono{wht} cerca un aiuto":PRINT "per i suoi strani congegni.":PRINT "Due settimane di salita.":GOSUB 50:GOTO 620
-7605 IF N=3 AND UV>0 THEN ON UV GOTO 7620,7650,8900,9210
+7599 PRINT "{down}{rvon}{grn}* 3 *{rvof}{wht} Un barcaiolo risale il fiume fino":PRINT "alla {grn}Palude dei Non Morti{wht}, dove una":PRINT "strega cerca avventurieri coraggiosi.":PRINT "Due settimane di fiume.":GOSUB 50:GOTO 620
+7605 IF N=3 AND UV>0 THEN ON UV GOTO 7620,7650,8900,9210,9600
 7606 ON N GOTO 760,1660,850,2090,690
 ' --- in cammino verso Kho: gli incontri del gioco originale
 7620 TK=TK+2-UZ:POKE 56832,3:MP$="kho":POKE 56834,1:PRINT "{clr}Ti incammini verso Kho, per i sentieri":PRINT "che costeggiano la giungla...":GOSUB 50:GOSUB 9395:IM$="":NM$="":GOSUB 3010:IF I<=3 THEN 7625
@@ -24,9 +25,9 @@
 7625 GOSUB 160:GOSUB 230:PRINT "{clr}":GOTO 7700
 ' --- Kho
 7700 POKE 56832,6:MP$="kho":POKE 56834,1:PRINT "{clr}{lgrn}KHO{wht}, villaggio ai bordi della giungla":PRINT "{down}Capanne su palafitte, fumo d'incenso e":PRINT "il richiamo dei tamburi dei Boscimani."
-7705 PRINT "{down}{rvon}* 1 *{rvof} il Tempio di LYSS":PRINT "{down}{rvon}* 2 *{rvof} il Guaritore":PRINT "{down}{rvon}* 3 *{rvof} rivedere il personaggio":PRINT "{down}{rvon}{pur}* 4 *{rvof}{wht} le Montagne del Tuono":PRINT "{down}{rvon}* 5 *{rvof} tornare a casa"
-7710 GOSUB 2760:IF N>5 THEN PRINT "{up}{up}":GOTO 7710
-7715 ON N GOTO 7720,7760,7790,9210,7795
+7705 PRINT "{down}{rvon}* 1 *{rvof} il Tempio di LYSS":PRINT "{down}{rvon}* 2 *{rvof} il Guaritore":PRINT "{down}{rvon}* 3 *{rvof} rivedere il personaggio":PRINT "{down}{rvon}{pur}* 4 *{rvof}{wht} le Montagne del Tuono":PRINT "{down}{rvon}{grn}* 5 *{rvof}{wht} la Palude dei Non Morti":PRINT "{down}{rvon}* 6 *{rvof} tornare a casa"
+7710 GOSUB 2760:IF N>6 THEN PRINT "{up}{up}":GOTO 7710
+7715 ON N GOTO 7720,7760,7790,9210,9600,7795
 ' --- il Tempio di LYSS
 7720 POKE 56832,6:MP$="tempio":POKE 56834,1:PRINT "{clr}Il {rvon}TEMPIO DI LYSS{rvof}":PRINT "{down}Una sacerdotessa velata ti accoglie tra":PRINT "colonne d'avorio e lampade d'oro."
 7722 PRINT "{down}{down}{rvon}* 1 *{rvof} I riti della dea":PRINT "{down}{rvon}{yel}* 2 *{rvof}{wht} Le missioni della sacerdotessa":PRINT "{down}{rvon}* 3 *{rvof} uscire dal Tempio"
@@ -96,14 +97,15 @@
 7800 POKE 56832,5:MP$="kebir":POKE 56834,1:PRINT "{clr}{yel}KEBIR{wht}, la citta' del Sultano":PRINT "{down}Minareti bianchi, vele colorate e il":PRINT "frastuono del gran mercato del porto."
 7805 PRINT "{down}{rvon}* 1 *{rvof} l'Arena dei campioni":PRINT "{down}{rvon}* 2 *{rvof} il Mercato delle spezie":PRINT "{down}{rvon}{yel}* 3 *{rvof}{wht} il banditore del Sultano":PRINT "{down}{rvon}* 4 *{rvof} rivedere il personaggio":PRINT "{down}{rvon}* 5 *{rvof} tornare a casa per mare"
 7810 GOSUB 2760:IF N>5 THEN PRINT "{up}{up}":GOTO 7810
-7815 ON N GOTO 7820,7860,9100,7890,7895
-' --- l'Arena: duello contro il Campione del Sultano
+7815 ON N GOTO 7819,7860,9100,7890,7895
+' --- l'Arena: duello contro il Campione del Sultano, un torneo ogni 4 settimane (UU)
+7819 IF UU>0 AND TK<UU+4 THEN MP$="arena":POKE 56834,1:PRINT "{clr}L'Arena e' chiusa: il prossimo torneo":PRINT "sara' tra";UU+4-TK;"{left} settimane.":GOSUB 4580:GOTO 7800
 7820 POKE 56832,4:MP$="arena":POKE 56834,1:PRINT "{clr}L'{rvon}ARENA DEI CAMPIONI{rvof}":PRINT "{down}Il pubblico urla mentre entri nella":PRINT "sabbia. Il Campione del Sultano ti":PRINT "aspetta con la scimitarra in pugno."
-7821 MW=500+INT(AT*4):PRINT "{down}Premio per la vittoria: £";MW
+7821 MW=300+INT(AT*3):PRINT "{down}Un torneo ogni 4 settimane.":PRINT "Premio per la vittoria: £";MW
 7822 PRINT "{down}{rvon}* 1 *{rvof} combattere":PRINT "{down}{rvon}* 2 *{rvof} ritirarsi"
 7823 GOSUB 2760:IF N>2 THEN PRINT "{up}{up}":GOTO 7823
 7824 IF N=2 THEN 7800
-7825 MS$=LA$:LA$="Campione dell'Arena":HS=0:GOSUB 3950:LA$=MS$
+7825 UU=TK:MS$=LA$:LA$="Campione dell'Arena":HS=0:GOSUB 3950:LA$=MS$
 7826 DN=DN+MW:POKE 56833,4:PRINT "{clr}La folla ti acclama !":PRINT "{down}Ricevi £";MW;"dal Sultano.":IF FA<20 THEN FA=FA+1:PRINT "{down}Il tuo Fascino sale a";FA
 7827 GOSUB 4580:GOTO 7800
 ' --- il Mercato delle spezie

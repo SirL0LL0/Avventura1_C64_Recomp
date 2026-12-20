@@ -51,11 +51,14 @@ programma originale, che resta invariato.
 - La missione segreta del **Barone Gudrund** contro il **Conte Movas**.
 - **Montagne del Tuono**: il Passo dei Grifoni, il Troll delle nevi e i congegni di **Delfo**, il vecchio
   saggio: chi completa i suoi incarichi riceve la **miscela al 2000%** e viaggia al doppio della velocità.
+- **Palude dei Non Morti**: la strega Malva e mostri che si battono solo con l'oggetto giusto (una mazza,
+  un arco, la Lanterna lunare).
 
 **Mostri, armi e regole**
 - Mostri nuovi: Spettri, Idra, Basilisco, Mummie, Scorpione gigante, Djinn, strega del Lago. Alcuni lanciano
   maledizioni che tolgono Forza e Destrezza.
-- Una sola arma e una sola armatura; Armaiolo e spade magiche con nome (Lama di Fiamma, Spada del Vento,
+- Fino a quattro armi, una per tipo (lama, mazza, arco, asta), scudi e rinforzi; mazze e archi si possono
+  incantare. Armaiolo e spade magiche con nome (Lama di Fiamma, Spada del Vento,
   Spada dei Re). L'arma benedetta respinge le maledizioni.
 
 **Comodità**

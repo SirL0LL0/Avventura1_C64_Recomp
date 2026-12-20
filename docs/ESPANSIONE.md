@@ -38,6 +38,11 @@ I numeri di riga sono quelli del listato decompilato.
 | Delfo, il vecchio saggio dei congegni: ingranaggio d'oro nella miniera dei Coboldi, pappagallo meccanico Cicalino, golem a vapore (regole del golem); premio: la miscela al 2000% | fatto |
 | Miscela al 2000%: viaggi a meta' settimane (Kho, Montagne, nave, Carovana pagata, ritorno da Babbakesch), cacce con meta' degli incontri; nell'elenco degli oggetti | fatto |
 | Salvataggi MOD3: anche gli incarichi di Delfo, la miscela, Grifoni e Troll (legge MOD1, MOD2 e originali) | fatto |
+| Armi: fino a quattro, una per tipo (lama, mazza, arco, asta); si combatte con la migliore, i bonus non si sommano; alcuni mostri chiedono un tipo preciso | fatto |
+| Scudi (legno, ferro) e rinforzi di armatura e scudo all'Armaiolo, una volta per pezzo; parata in mischia al massimo 60% | fatto |
+| Palude dei Non Morti (quinto viaggio della taverna, o da Kho): la strega Malva, Scheletri (serve una mazza), Arpie (serve un arco), Re dei Non Morti (serve la Lanterna lunare); Mazza runica e Arco incantato | fatto |
+| Arena di Kebir: un torneo ogni 4 settimane, premio ridotto | fatto |
+| Salvataggi MOD4: anche armi per tipo, scudo, rinforzi, Malva, Lanterna e Arena (legge MOD1-3 e originali) | fatto |
 
 ### Compilare e provare la mod
 

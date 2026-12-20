@@ -46,22 +46,29 @@ L'ESPANSIONE
   cambiano a ogni giro; fanfara per le vittorie e tema della morte.
 - Nuove terre, raggiungibili dalla taverna (un viaggio per volta, al posto
   della Carovana): Kho ai bordi della giungla, Kebir, la citta' del Sultano,
-  e le Montagne del Tuono (anche da Kho).
+  le Montagne del Tuono e la Palude dei Non Morti (queste due anche da Kho).
 - Per mare si paga il passaggio o ci si arruola nella ciurma: niente fuga
   dai pirati, ma manovre navali decise dal tiro di dado.
 - Il Tempio di LYSS (riti e tre missioni), il Guaritore, l'Arena, il
-  Mercato e le tre imprese del Sultano di Kebir.
+  Mercato e le tre imprese del Sultano di Kebir. L'Arena apre un torneo
+  ogni 4 settimane.
 - La missione segreta del Barone contro il Conte Movas e la scorta del
   pellegrino Anselmo.
 - Sulle Montagne del Tuono: il Passo dei Grifoni, il Troll delle nevi e
   i tre incarichi di Delfo, il vecchio saggio dei congegni meccanici.
   Chi li completa riceve la miscela al 2000%: da quel momento i viaggi
   durano la meta' e nelle cacce si salta meta' degli incontri.
+- Nella Palude dei Non Morti la strega Malva affida tre missioni con
+  mostri che chiedono un oggetto speciale: gli Scheletri si battono solo
+  con una mazza, le Arpie solo con un arco, il Re dei Non Morti solo con
+  la Lanterna lunare. Malva incanta anche mazze e archi.
 - Nuovi mostri: Spettri, Idra, Basilisco, Scorpione gigante, Mummie,
   Djinn, la strega del Lago di Lava, maledizioni che tolgono Forza e
   Destrezza.
-- Una sola arma e una sola armatura: si parte con Spada e Giubba imbottita;
-  l'Armaiolo vende armi e armature, il Fabbro magico tre spade con un nome.
+- Fino a quattro armi, una per tipo (lama, mazza, arco, asta): si combatte
+  con la migliore, i bonus non si sommano. Si parte con Spada e Giubba
+  imbottita; l'Armaiolo vende armi, armature e scudi e li rinforza una
+  volta (parata massima 60%); il Fabbro magico vende tre spade con un nome.
 - I salvataggi dell'Espansione si caricano anche con le versioni future.
 
 

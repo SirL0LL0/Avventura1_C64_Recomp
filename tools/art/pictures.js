@@ -807,6 +807,96 @@ pic("miscela", "miscela", "La miscela al 2000%", () => {
   return img;
 });
 
+// ------------------------------------------------------------------ la Palude dei Non Morti
+function deadTree(img, x, y, s, c = 0) {
+  img.cap(x, y, x + 2 * s, y - 40 * s, 3 * s, c, 1.5 * s);
+  img.cap(x + s, y - 24 * s, x - 14 * s, y - 36 * s, 1.5 * s, c, 0.8);
+  img.cap(x + 2 * s, y - 32 * s, x + 16 * s, y - 44 * s, 1.4 * s, c, 0.8);
+  return img;
+}
+function wisps(img, pts) { for (const [x, y] of pts) { img.ell(x, y, 3, 3, [5, 13, 1], { add: 0.4 }); img.set(x, y - 4, 13); } return img; }
+
+pic("palude", "palude", "La Palude dei Non Morti", () => {
+  const img = new Img(S, S);
+  img.vgrad(0, 90, [0, 0, 11, 5]);
+  img.vgrad(90, 127, [0, 9, 5], 0, 127, true);
+  for (let y = 70; y < 96; y++) for (let x = 0; x < S; x++) if ((x * 7 + y * 13) % 11 < 4) img.tone(x, y, [11, 5, 13], 0.3);
+  deadTree(img, 18, 104, 1.2); deadTree(img, 110, 100, 1); deadTree(img, 70, 96, 0.7, 11);
+  // la palafitta di Malva
+  img.rect(44, 70, 74, 90, 9); img.poly([[40, 70], [78, 70], [59, 54]], [0, 9, 8]);
+  for (const x of [46, 58, 70]) img.rect(x, 90, x + 2, 108, 9);
+  img.rect(56, 76, 62, 82, 13);
+  for (let y = 108; y < 127; y += 4) img.line(0, y, 127, y + 2, 11);
+  wisps(img, [[30, 60], [90, 66], [100, 40], [14, 80]]);
+  return img;
+});
+
+pic("malva", "malva", "La strega Malva", () => {
+  const img = new Img(S, S);
+  img.vgrad(0, 127, [0, 11, 5]); deadTree(img, 14, 128, 1.4); wisps(img, [[110, 30], [100, 70]]);
+  const L = P.bust({ skin: [5, 13, 15], cloth: [0, 11, 5], hood: [0, 0, 11], hair: [0, 11, 12], hairStyle: "long", eyes: 5, bigNose: true, amulet: true, weapon: "staff", jaw: 17 });
+  L.ell(70, 46, 2, 2, 0);                                           // un occhio nero
+  img.put(L, 0, 0, 0);
+  return img;
+});
+
+pic("scheletri", "scheletri,scheletro", "Gli Scheletri", () => {
+  const img = new Img(S, S);
+  img.vgrad(0, 100, [0, 0, 11]); P.moon(img, 100, 22, 12);
+  img.vgrad(100, 127, [0, 9, 11], 0, 127, true);
+  for (const [x, y] of [[20, 96], [104, 100]]) { img.rect(x - 6, y - 22, x + 6, y, 11); img.ell(x, y - 22, 6, 4, 11); }
+  const L = new Img(S, S), b = [12, 15, 1];
+  L.ell(64, 30, 13, 15, b, { add: 0.2 }); L.ell(58, 30, 4, 4, 0); L.ell(70, 30, 4, 4, 0); L.rect(58, 40, 70, 42, 0);
+  for (let x = 59; x < 70; x += 3) L.line(x, 40, x, 43, 15);
+  L.cap(64, 46, 64, 96, 2.5, b);
+  for (let k = 0; k < 5; k++) L.curve([[64, 54 + k * 7], [48 - k, 58 + k * 7], [46, 64 + k * 7]], 1.4, 15).curve([[64, 54 + k * 7], [80 + k, 58 + k * 7], [82, 64 + k * 7]], 1.4, 15);
+  L.cap(48, 50, 30, 80, 2, b); L.cap(80, 50, 98, 76, 2, b); L.cap(98, 76, 104, 46, 2, b);
+  L.ell(64, 98, 12, 5, b); L.cap(56, 100, 50, 127, 2.5, b); L.cap(72, 100, 78, 127, 2.5, b);
+  img.put(L, 0, 0, 0);
+  img.cap(104, 46, 112, 12, 1.5, 12); img.poly([[108, 14], [118, 6], [116, 18]], [11, 12, 15]);
+  return img;
+});
+
+pic("arpie", "arpie,arpia", "Le Arpie", () => {
+  const img = new Img(S, S);
+  img.vgrad(0, 110, [0, 11, 12, 5]); for (let x = 0; x < S; x += 3) img.line(x, 127, x + 2, 104 + (x % 7), 5);
+  const L = new Img(S, S), f = [0, 9, 11, 12];
+  L.poly([[56, 56], [4, 24], [14, 48], [2, 60], [20, 64], [12, 80], [50, 74]], f, { k: 0.9 });
+  L.poly([[72, 56], [124, 24], [114, 48], [126, 60], [108, 64], [116, 80], [78, 74]], f, { flip: true });
+  L.ell(64, 74, 14, 18, f, { add: 0.1 });
+  L.ell(64, 46, 10, 11, [5, 13, 15], { add: 0.1 }); L.poly([[54, 38], [74, 38], [80, 60], [48, 60]], [0, 0, 11], { k: 0.5 });
+  L.ell(64, 46, 10, 11, [5, 13, 15]); L.set(60, 44, 2); L.set(68, 44, 2); L.rect(60, 51, 68, 52, 0);
+  for (const s of [-1, 1]) { L.cap(64 + s * 6, 90, 64 + s * 10, 108, 2, 8); L.line(64 + s * 10, 108, 64 + s * 16, 114, 15); L.line(64 + s * 10, 108, 64 + s * 6, 116, 15); }
+  img.put(L, 0, 0, 0);
+  return img;
+});
+
+pic("re_non_morti", "re dei non morti", "Il Re dei Non Morti", () => {
+  const img = new Img(S, S);
+  P.stoneWall(img, 0, 127, [0, 0, 11, 5]);
+  for (let y = 100; y < S; y++) for (let x = 0; x < S; x++) if ((x + y * 3) % 5 === 0) img.set(x, y, 6);
+  const L = P.bust({ skin: [11, 12, 15], bare: true, crown: true, glow: 14, cloak: [0, 6, 4], mouth: 0, jaw: 17, weapon: "sword" });
+  for (let y = 60; y < 128; y += 4) for (let x = 40; x < 88; x++) if (L.get(x, y) === 11 || L.get(x, y) === 12) L.set(x, y, 0);
+  img.put(L, 0, 0, 0);
+  P.glow(img, 64, 104, 7, [6, 14, 3, 1]);
+  return img;
+});
+
+pic("lanterna", "lanterna lunare", "La Lanterna lunare", () => {
+  const img = new Img(S, S);
+  img.fill(0); P.glow(img, 64, 70, 60, [0, 6, 6, 14, 3]);
+  const L = new Img(S, S), m = [0, 11, 12, 15];
+  L.curve([[50, 30], [64, 10], [78, 30]], 2, 12);
+  L.poly([[48, 30], [80, 30], [76, 38], [52, 38]], m);
+  L.poly([[52, 38], [76, 38], [80, 96], [48, 96]], [6, 14, 3, 1], { k: 0.6, add: 0.3 });
+  for (const x of [52, 64, 76]) L.line(x, 38, x + (x - 64) * 0.1, 96, 11);
+  L.ell(64, 64, 9, 13, [3, 1, 1], { add: 0.4 }); L.ell(66, 62, 3, 6, 6);
+  L.poly([[44, 96], [84, 96], [80, 106], [48, 106]], m);
+  img.put(L, 0, 0, 0);
+  img.speck(10, 10, 118, 118, 1, 0.01, 5);
+  return img;
+});
+
 // ------------------------------------------------------------------ icone (16x16)
 pic("icona_filtro", "", "Filtro magico", () => {
   const L = new Img(16, 16);

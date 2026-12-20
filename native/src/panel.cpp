@@ -140,7 +140,7 @@ void Panel::build(VM* vm, const Picture* pic, const std::string& subject) {
     // una sola arma (UA$, bonus UB; magica se e' la spada di OS$) e una sola armatura (UR$, UR)
     std::string wname = vm->varString("UA$", arma) ? asciiOf(arma) : "";
     int wbonus = num("UB");
-    bool magic = spada > 0 && (wname.empty() || wname == sname);
+    bool magic = (spada > 0 && (wname.empty() || wname == sname)) || num("UY") == 1;   // UY: mazza runica, arco incantato
     if (wname.empty()) { wname = magic ? sname : "Spada"; if (magic) wbonus = spada; }
     std::string w = wname.substr(0, 15);
     if (blessed) { w.resize(15, ' '); text(1, 27, w, magic ? 8 : 0, false, 1); }
@@ -150,8 +150,10 @@ void Panel::build(VM* vm, const Picture* pic, const std::string& subject) {
     std::string aname = vm->varString("UR$", armat) && !armat.empty() ? asciiOf(armat) : "Giubba imbottita";
     int prot = num("UR");
     text(1, 29, aname.substr(0, 16), 15);
-    std::snprintf(buf, sizeof buf, prot > 0 ? " protezione %d" : " nessun bonus", prot);
-    text(1, 30, buf, prot > 0 ? 13 : 11);
+    int shield = num("UJ");                                   // scudo (Espansione)
+    if (shield > 0) std::snprintf(buf, sizeof buf, " prot.%d scudo %d", prot, shield);
+    else std::snprintf(buf, sizeof buf, prot > 0 ? " protezione %d" : " nessun bonus", prot);
+    text(1, 30, buf, prot + shield > 0 ? 13 : 11);
     items[0].count = filtri; items[0].key = 0x85; items[0].keyName = "F1"; items[0].name = "Filtro magico";
     items[1].count = vm->varNumber("UP", v) ? (int)v : 0; items[1].key = 0x86; items[1].keyName = "F3"; items[1].name = "Pane elfico";
     for (int i = 0; i < 2; i++) {

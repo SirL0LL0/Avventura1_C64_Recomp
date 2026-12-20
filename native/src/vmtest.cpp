@@ -46,6 +46,16 @@ int main(int argc, char** argv) {
     for (int i = argStart; i < argc; i++) {
         std::string k = argv[i];
         if (k.rfind("--set", 0) == 0 && i + 1 < argc) { std::string kv = argv[++i]; auto eq = kv.find('='); vm.setNumber(kv.substr(0, eq), std::atof(kv.c_str() + eq + 1)); continue; }
+        // --tapeout FILE / --tapein FILE: scrive l'ultimo salvataggio su file / lo mette sul nastro da caricare
+        if (k == "--tapeout" && i + 1 < argc) { std::ofstream o(argv[++i], std::ios::binary); o << host.savedName << '\n' << host.saved; continue; }
+        if (k == "--tapein" && i + 1 < argc) {
+            std::ifstream in(argv[++i], std::ios::binary);
+            std::getline(in, host.savedName);
+            host.saved.assign((std::istreambuf_iterator<char>(in)), {});
+            continue;
+        }
+        // --getstr VAR$: stampa una stringa
+        if (k == "--getstr" && i + 1 < argc) { std::string s, n = argv[++i]; std::printf("%s=%s\n", n.c_str(), vm.varString(n, s) ? s.c_str() : "?"); continue; }
         // --get VAR: stampa il valore in quel punto della sequenza
         if (k == "--get" && i + 1 < argc) { double v = 0; std::string n = argv[++i]; std::printf("%s=%s\n", n.c_str(), vm.varNumber(n, v) ? VM::fmtNumber(v).c_str() : "?"); continue; }
         // --until VAR=VAL TASTO: preme TASTO finche' VAR vale VAL (al massimo 400 volte)
