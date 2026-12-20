@@ -49,6 +49,8 @@ programma originale, che resta invariato.
 - **Tempio di LYSS** a Kho: riti della dea e tre missioni della sacerdotessa. C'è anche il Guaritore.
 - **Kebir**: Arena dei campioni, Mercato delle spezie e tre imprese del Sultano.
 - La missione segreta del **Barone Gudrund** contro il **Conte Movas**.
+- **Montagne del Tuono**: il Passo dei Grifoni, il Troll delle nevi e i congegni di **Delfo**, il vecchio
+  saggio: chi completa i suoi incarichi riceve la **miscela al 2000%** e viaggia al doppio della velocità.
 
 **Mostri, armi e regole**
 - Mostri nuovi: Spettri, Idra, Basilisco, Mummie, Scorpione gigante, Djinn, strega del Lago. Alcuni lanciano

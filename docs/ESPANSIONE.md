@@ -34,6 +34,10 @@ I numeri di riga sono quelli del listato decompilato.
 | Salvataggi MOD2: anche arma benedetta, maledizioni e missioni (legge MOD1 e originali) | fatto |
 | Missione: scorta del pellegrino a Kho (dai Viaggi) | fatto |
 | Catena del Conte Movas dal Barone Gudrund: spia, torre di guardia, duello finale | fatto |
+| Montagne del Tuono (quarto viaggio della taverna, o da Kho): Passo dei Grifoni (mischia e Re dei Grifoni), Troll delle nevi (Intelligenza o duello) | fatto |
+| Delfo, il vecchio saggio dei congegni: ingranaggio d'oro nella miniera dei Coboldi, pappagallo meccanico Cicalino, golem a vapore (regole del golem); premio: la miscela al 2000% | fatto |
+| Miscela al 2000%: viaggi a meta' settimane (Kho, Montagne, nave, Carovana pagata, ritorno da Babbakesch), cacce con meta' degli incontri; nell'elenco degli oggetti | fatto |
+| Salvataggi MOD3: anche gli incarichi di Delfo, la miscela, Grifoni e Troll (legge MOD1, MOD2 e originali) | fatto |
 
 ### Compilare e provare la mod
 

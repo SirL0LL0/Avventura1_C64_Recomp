@@ -45,13 +45,18 @@ L'ESPANSIONE
 - Colonna sonora per due SID: cinque brani tranquilli che si alternano e
   cambiano a ogni giro; fanfara per le vittorie e tema della morte.
 - Nuove terre, raggiungibili dalla taverna (un viaggio per volta, al posto
-  della Carovana): Kho ai bordi della giungla e Kebir, la citta' del Sultano.
+  della Carovana): Kho ai bordi della giungla, Kebir, la citta' del Sultano,
+  e le Montagne del Tuono (anche da Kho).
 - Per mare si paga il passaggio o ci si arruola nella ciurma: niente fuga
   dai pirati, ma manovre navali decise dal tiro di dado.
 - Il Tempio di LYSS (riti e tre missioni), il Guaritore, l'Arena, il
   Mercato e le tre imprese del Sultano di Kebir.
 - La missione segreta del Barone contro il Conte Movas e la scorta del
   pellegrino Anselmo.
+- Sulle Montagne del Tuono: il Passo dei Grifoni, il Troll delle nevi e
+  i tre incarichi di Delfo, il vecchio saggio dei congegni meccanici.
+  Chi li completa riceve la miscela al 2000%: da quel momento i viaggi
+  durano la meta' e nelle cacce si salta meta' degli incontri.
 - Nuovi mostri: Spettri, Idra, Basilisco, Scorpione gigante, Mummie,
   Djinn, la strega del Lago di Lava, maledizioni che tolgono Forza e
   Destrezza.

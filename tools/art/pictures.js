@@ -692,6 +692,121 @@ pic("scorpione", "scorpione", "Lo Scorpione gigante", () => {
   img.put(L, 0, 0, 0);
   return img;
 });
+// ------------------------------------------------------------------ Montagne del Tuono e il vecchio saggio
+// ingranaggio: corona dentata attorno a un mozzo
+function gear(img, cx, cy, r, ramp, teeth = 8) {
+  for (let k = 0; k < teeth; k++) {
+    const a = (k / teeth) * Math.PI * 2;
+    img.cap(cx + Math.cos(a) * r, cy + Math.sin(a) * r, cx + Math.cos(a) * (r + 3), cy + Math.sin(a) * (r + 3), 1.8, ramp[ramp.length - 2]);
+  }
+  img.ell(cx, cy, r, r, ramp, { add: 0.2 });
+  img.ell(cx, cy, r * 0.4, r * 0.4, ramp[0]);
+  return img;
+}
+
+pic("montagne", "montagne del tuono,tuono", "Le Montagne del Tuono", () => {
+  const img = new Img(S, S);
+  P.sky(img, "storm", 100);
+  P.mountains(img, 110, [[24, 70, 40], [90, 84, 44], [124, 60, 30]], [0, 11, 12, 15]);
+  img.line(40, 0, 34, 18, 1).line(34, 18, 42, 24, 1).line(42, 24, 36, 44, 7);
+  // la torre-bottega del saggio con il camino che fuma
+  img.poly([[70, 60], [92, 60], [92, 110], [70, 110]], [0, 9, 8, 10], { k: 0.9 }); for (let y = 64; y < 110; y += 6) img.line(70, y, 92, y, 0);
+  img.poly([[66, 60], [96, 60], [81, 44]], [0, 9, 2]);
+  img.rect(86, 34, 90, 50, 0); img.ell(90, 28, 6, 4, 12); img.ell(96, 20, 8, 5, 15); img.ell(104, 10, 10, 6, 12);
+  img.rect(78, 70, 84, 78, 7); img.rect(78, 94, 85, 110, 9);
+  gear(img, 70, 84, 6, [9, 8, 7, 1]);
+  P.ground(img, 110, [0, 11, 12]);
+  return img;
+});
+
+pic("saggio", "saggio,delfo", "Delfo", () => {
+  const img = new Img(S, S);
+  P.planks(img, 0, 127);
+  gear(img, 18, 24, 12, [9, 8, 7, 1]); gear(img, 108, 30, 9, [11, 12, 15]); gear(img, 112, 66, 6, [9, 8, 7]);
+  const L = P.bust({ cloth: R.leather, hair: [12, 15, 1], hairStyle: "wild", beard: "long", eyes: 14, bigNose: true, jaw: 18 });
+  // occhialoni d'ottone sulla fronte
+  for (const x of [54, 74]) { L.ell(x, 30, 7, 6, [9, 8, 7, 1], { add: 0.2 }); L.ell(x, 30, 4, 3.5, [6, 14, 3, 1], { add: 0.4 }); }
+  L.rect(60, 29, 68, 31, 8);
+  // grembiule con chiave inglese nel taschino
+  L.poly([[44, 100], [84, 100], [88, 128], [40, 128]], [0, 9, 8], { k: 0.6 });
+  L.rect(76, 96, 79, 112, 12); L.ell(77, 95, 4, 3, 12); L.set(77, 94, 0);
+  img.put(L, 0, 0, 0);
+  img.speck(10, 40, 40, 90, 7, 0.01, 6);
+  return img;
+});
+
+pic("miniera", "miniera,ingranaggio d'oro", "La miniera abbandonata", () => {
+  const img = new Img(S, S);
+  P.sky(img, "storm", 70);
+  P.mountains(img, 128, [[64, 110, 90]], [0, 11, 12]);
+  img.ell(64, 92, 30, 36, 0);
+  img.rect(30, 52, 36, 128, [0, 9, 8][2]).rect(92, 52, 98, 128, 8).rect(28, 48, 100, 55, 9);
+  for (let x = 40; x < 90; x += 10) img.rect(x, 118, x + 4, 121, 9);
+  img.line(44, 128, 56, 96, 11).line(84, 128, 72, 96, 11);
+  img.poly([[52, 96], [76, 96], [72, 110], [56, 110]], [11, 12, 15]);
+  img.ell(58, 112, 3, 3, 0).ell(70, 112, 3, 3, 0);
+  gear(img, 64, 90, 4, [8, 7, 1]);
+  for (const [x, y] of [[50, 74], [78, 70]]) { img.set(x, y, 2); img.set(x + 3, y, 2); }
+  return img;
+});
+
+pic("pappagallo", "pappagallo", "Il pappagallo meccanico", () => {
+  const img = new Img(S, S);
+  P.sky(img, "day", 100); P.hills(img, 100, [0, 9, 5, 13], 2); P.ground(img, 102, [9, 5, 13]);
+  const L = new Img(S, S), br = [9, 8, 7, 1];
+  L.cap(30, 98, 110, 92, 3, [0, 9, 8]);                                   // ramo
+  L.poly([[70, 54], [44, 40], [30, 60], [52, 76]], [11, 12, 15], { k: 0.9 }); // ala
+  for (let k = 0; k < 4; k++) L.line(66 - k * 8, 54 + k, 44 - k * 4, 46 + k * 6, 11);
+  L.ell(70, 70, 16, 22, br, { add: 0.2 });
+  L.ell(76, 40, 12, 12, br, { add: 0.25 });
+  L.poly([[86, 38], [98, 42], [88, 50]], [11, 12, 15]);
+  L.ell(78, 36, 3.5, 3.5, 2); L.set(78, 36, 1);
+  for (const [x, y] of [[62, 62], [78, 66], [66, 80], [76, 84]]) L.set(x, y, 0);
+  L.poly([[62, 90], [76, 90], [60, 126], [52, 124]], [5, 13, 7]);
+  L.cap(66, 90, 64, 96, 1.5, 12); L.cap(74, 90, 76, 96, 1.5, 12);
+  img.put(L, 0, 0, 0);
+  gear(img, 70, 70, 5, [9, 8, 7]);
+  // la chiavetta della carica sulla schiena
+  img.rect(50, 64, 56, 66, 12); img.ell(46, 62, 4, 6, 12);
+  return img;
+});
+
+pic("automa", "golem a vapore,vapore", "Il golem a vapore", () => {
+  const img = new Img(S, S);
+  P.planks(img, 0, 127); img.rect(0, 104, 127, 127, 0);
+  const L = new Img(S, S), met = [0, 9, 8, 7], iron = [0, 11, 12, 15];
+  L.ell(64, 74, 30, 32, met, { add: 0.1 });                                   // caldaia
+  for (let y = 50; y < 104; y += 9) for (let x = 40; x < 90; x += 9) if (L.get(x, y) >= 0) L.set(x, y, 1);
+  L.ell(64, 80, 10, 10, [2, 10, 7], { add: 0.3 });                            // focolare
+  L.poly([[52, 22], [76, 22], [76, 44], [52, 44]], iron, { k: 0.9 }); L.rect(56, 28, 62, 32, 2); L.rect(66, 28, 72, 32, 2); L.rect(58, 38, 70, 40, 0);
+  L.rect(60, 6, 66, 22, 11);                                                  // camino
+  for (const s of [-1, 1]) {
+    L.cap(64 + s * 28, 60, 64 + s * 44, 92, 6, iron);
+    gear(L, 64 + s * 46, 98, 7, iron, 6);
+  }
+  L.poly([[44, 102], [56, 102], [56, 124], [44, 124]], iron); L.poly([[72, 102], [84, 102], [84, 124], [72, 124]], iron);
+  img.put(L, 0, 0, 0);
+  img.ell(70, 6, 8, 4, 15); img.ell(80, 0, 12, 5, 12); img.ell(52, 10, 6, 3, 12);
+  return img;
+});
+
+pic("miscela", "miscela", "La miscela al 2000%", () => {
+  const img = new Img(S, S);
+  img.fill(0); P.glow(img, 64, 64, 64, [0, 2, 8, 7]);
+  const L = new Img(S, S), cup = [11, 12, 15, 1];
+  L.poly([[38, 56], [90, 56], [84, 118], [44, 118]], cup, { k: 0.9 });
+  L.ell(64, 56, 26, 7, [9, 8]);
+  L.ell(64, 56, 22, 5, [0, 9]);
+  L.curve([[90, 66], [108, 72], [104, 96], [86, 100]], 3, 12);                // manico
+  L.ell(64, 50, 10, 6, [9, 8, 7]); L.ell(54, 44, 5, 4, 8); L.ell(74, 40, 6, 4, 7);
+  img.put(L, 0, 0, 0);
+  // fumo a spirale e fulmini: l'effetto del 2000%
+  for (let t = 0; t < 30; t++) img.set(64 + Math.round(Math.sin(t * 0.6) * (4 + t * 0.4)), 34 - t, t & 1 ? 1 : 15);
+  for (const [x, y, s] of [[20, 30, 1], [106, 24, -1], [16, 92, 1], [112, 90, -1]]) img.line(x, y, x + 6 * s, y + 10, 7).line(x + 6 * s, y + 10, x, y + 14, 7).line(x, y + 14, x + 8 * s, y + 26, 1);
+  for (let x = 48; x < 82; x += 3) img.set(x, 86, 2);
+  return img;
+});
+
 // ------------------------------------------------------------------ icone (16x16)
 pic("icona_filtro", "", "Filtro magico", () => {
   const L = new Img(16, 16);
