@@ -394,11 +394,12 @@ static void drawGame(App& a, double dt) {
             continue;
         }
         float pulse = 0.5f + 0.5f * (float)std::sin(a.time * 5.0);
+        // l'evidenziazione resta dentro le righe della scelta (non copre le opzioni vicine)
         if (on) {
-            u.fill(rc.x - 4, rc.y - 4, rc.w + 8, rc.h + 8, Color{246, 200, 92, (uint8_t)(40 + 30 * pulse)});
-            u.frame(rc.x - 6, rc.y - 6, rc.w + 12, rc.h + 12, pal::gold, 3);
+            u.fill(rc.x - 3, rc.y + 1, rc.w + 6, rc.h - 2, Color{246, 200, 92, (uint8_t)(40 + 30 * pulse)});
+            u.frame(rc.x - 3, rc.y + 1, rc.w + 6, rc.h - 2, pal::gold, 2);
         } else {
-            u.frame(rc.x - 4, rc.y - 4, rc.w + 8, rc.h + 8, Color{246, 200, 92, 70}, 1);
+            u.frame(rc.x - 3, rc.y + 1, rc.w + 6, rc.h - 2, Color{246, 200, 92, 60}, 1);
         }
     }
     // icone dei consumabili: evidenziate quando si possono usare
