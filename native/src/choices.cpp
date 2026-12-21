@@ -35,6 +35,25 @@ int segEnd(const Screen& s, int y, int x) {
     }
     return last;
 }
+// carattere di testo (lettere, cifre, punteggiatura, £) e non grafica PETSCII o inverso
+bool textChar(const Screen& s, int x, int y) {
+    int v = s.chars[y * Screen::W + x];
+    if (v & 0x80) return false;
+    return v < 0x40 || (s.lower && v >= 0x41 && v <= 0x5A);
+}
+// Fine della riga di una scelta: tutto il testo della riga, anche oltre spazi lunghi
+// (prezzi incolonnati); ci si ferma solo dove dopo uno spazio inizia un disegno
+// (grafica PETSCII o inverso), come le torri del castello nel menu iniziale.
+int textEnd(const Screen& s, int y, int x) {
+    int last = x, gap = 0;
+    for (int i = x; i < Screen::W; i++) {
+        if (visible(s, i, y)) {
+            if (gap > 0 && !textChar(s, i, y)) break;
+            last = i; gap = 0;
+        } else gap++;
+    }
+    return last;
+}
 int segStart(const Screen& s, int y, int x) {
     int first = x, gap = 0;
     for (int i = x; i >= 0; i--) {
@@ -85,7 +104,7 @@ std::vector<Choice> detectChoices(const Screen& s) {
         int col; char key;
         if (starItem(t, col, key)) {
             // include la barra in inverso che precede l'asterisco (es. "{rvon} * 1 *")
-            int x0 = growLeft(s, y, col), x1 = segEnd(s, y, col);
+            int x0 = growLeft(s, y, col), x1 = textEnd(s, y, col);
             Choice c{x0, y, x1, y, petsciiKey(key)};
             // la descrizione puo' continuare sulle righe seguenti, nelle stesse colonne,
             // finche' non trova una riga vuota in quella zona
@@ -96,7 +115,7 @@ std::vector<Choice> detectChoices(const Screen& s) {
                 if (a0 < 0 || starItem(n, dc, dk) || n.find("batti") != std::string::npos ||
                     n.find("premi un tasto") != std::string::npos || n.find("- - -") != std::string::npos) break;
                 c.y1 = yy;
-                int a1 = segEnd(s, yy, a0);
+                int a1 = textEnd(s, yy, a0);
                 if (a1 > c.x1) c.x1 = a1;
             }
             out.push_back(c);

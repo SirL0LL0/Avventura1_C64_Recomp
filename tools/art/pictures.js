@@ -204,12 +204,57 @@ pic("troll", "troll", "Troll", () => {
   return img;
 });
 
-pic("elfo", "elfi,folletti", "Elfi", () => {
+pic("elfo", "elfi", "Elfi", () => {
   const img = new Img(S, S);
   P.sky(img, "day", 100);
   for (let x = 0; x < S; x += 22) P.tree(img, x + 8, 104, 1.3, [0, 5, 13, 7]);
   P.ground(img, 100, [9, 5, 13]);
   img.put(P.human({ body: [0, 5, 13], legs: [0, 9, 8], cloak: [0, 9, 5], hairBack: [8, 7, 1], hair: [8, 7, 1], ears: true, weapon: "bow", eyes: 5 }), 0, 0, 0);
+  return img;
+});
+
+// un folletto: piccolo, cappello a punta, orecchie lunghe, ghigno dispettoso
+function folletto(L, x, y, k, hat, tunic, flip) {
+  const d = flip ? -1 : 1;
+  L.cap(x - 3 * k, y - 2 * k, x - 5 * k, y + 8 * k, 1.1 * k, 0).cap(x + 3 * k, y - 2 * k, x + 5 * k, y + 8 * k, 1.1 * k, 0);
+  L.poly([[x - 8 * k, y + 8 * k], [x - 3 * k, y + 7 * k], [x - 2 * k, y + 10 * k], [x - 7 * k, y + 10 * k]], 9);   // scarpe a punta
+  L.poly([[x + 2 * k, y + 7 * k], [x + 8 * k, y + 8 * k], [x + 7 * k, y + 10 * k], [x + 2 * k, y + 10 * k]], 9);
+  L.ell(x, y - 7 * k, 6 * k, 8 * k, tunic, { add: 0.15 });
+  L.cap(x - 5 * k, y - 11 * k, x - 11 * k, y - 4 * k + d * 2 * k, 1.3 * k, tunic[1]);
+  L.cap(x + 5 * k, y - 11 * k, x + 11 * k, y - 16 * k, 1.3 * k, tunic[1]);   // braccio alzato
+  L.ell(x - 11 * k, y - 4 * k + d * 2 * k, 1.6 * k, 1.6 * k, [9, 8, 10]); L.ell(x + 11 * k, y - 17 * k, 1.6 * k, 1.6 * k, [9, 8, 10]);
+  const hy = y - 21 * k, sk = [9, 8, 10, 15];
+  L.poly([[x - 5 * k, hy], [x - 15 * k, hy - 6 * k], [x - 5 * k, hy + 4 * k]], sk);              // orecchie
+  L.poly([[x + 5 * k, hy], [x + 15 * k, hy - 6 * k], [x + 5 * k, hy + 4 * k]], sk, { flip: true });
+  L.ell(x, hy, 6 * k, 6 * k, sk, { add: 0.2 });
+  L.ell(x + d * 1 * k, hy + 1.5 * k, 1.6 * k, 1.3 * k, 10);                                          // naso a patata
+  L.set(x - 2.5 * k, hy - 1.5 * k, 0); L.set(x + 2.5 * k, hy - 1.5 * k, 0);
+  L.curve([[x - 3.5 * k, hy + 3 * k], [x, hy + 5 * k], [x + 3.5 * k, hy + 3 * k]], 0.6, 0);         // ghigno
+  L.line(x - 1 * k, hy + 3.6 * k, x + 1 * k, hy + 3.6 * k, 1);
+  L.poly([[x - 7 * k, hy - 3 * k], [x + 7 * k, hy - 3 * k], [x + 3 * k, hy - 13 * k], [x + d * 10 * k, hy - 19 * k], [x - 1 * k, hy - 12 * k]], hat, { k: 0.8 });
+  L.ell(x + d * 10 * k, hy - 19 * k, 1.4 * k, 1.4 * k, 7);                                           // campanellino
+  return L;
+}
+function mushroom(img, x, y, r) {
+  img.cap(x, y, x, y - r * 0.8, r * 0.3, [12, 15, 1]);                                        // gambo
+  const dome = []; for (let a = 0; a <= 12; a++) { const t = Math.PI * a / 12; dome.push([x - Math.cos(t) * r, y - r * 0.7 - Math.sin(t) * r * 0.8]); }
+  img.poly(dome, [2, 10, 10], { add: 0.2 });                                                      // cappello rosso
+  img.ell(x - r * 0.4, y - r * 1.15, 1, 1, 1); img.ell(x + r * 0.35, y - r * 1.25, 1, 1, 1); img.set(x + r * 0.75, y - r * 0.9, 1);
+  return img;
+}
+
+pic("folletti", "folletti,folletto", "Folletti", () => {
+  const img = new Img(S, S);
+  P.sky(img, "night", 96); P.moon(img, 104, 20, 9);
+  for (let x = -6; x < S; x += 26) P.tree(img, x + 10, 98, 1.2, [0, 0, 5, 11]);
+  P.ground(img, 96, [0, 5, 13], 3);
+  mushroom(img, 14, 118, 7); mushroom(img, 112, 114, 9); mushroom(img, 24, 104, 4);
+  wisps(img, [[30, 52], [96, 46], [62, 30]]);
+  const L = new Img(S, S);
+  folletto(L, 34, 102, 1.0, [2, 10, 10], [0, 5, 13], false);
+  folletto(L, 94, 104, 1.0, [0, 6, 14], [0, 9, 8], true);
+  folletto(L, 64, 92, 1.3, [2, 2, 10], [0, 4, 10], false);
+  img.put(L, 0, 0, 0);
   return img;
 });
 
