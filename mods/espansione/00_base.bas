@@ -24,6 +24,7 @@
 !HOOK 2670 GOSUB 7150
 !HOOK 2680 GOSUB 7160
 !HOOK 3770 GOTO 7175
+!HOOK 3100 GOTO 7177
 ' --- inizializzazione (a ogni nuova partita, prima della riga 10)
 7000 MV=1:POKE 56832,1:MP$="":POKE 56834,0:UA$="Spada":UB=0:UR$="Giubba imbottita":UR=0:GOTO 7001
 7001 U1$="Spada":U1=0:U2$="":U3$="":U4$="":UI=1:UY=0:UJ$="":UJ=0:UQ=0:UT=0:RETURN
@@ -53,3 +54,6 @@
 ' --- "fuggire ed evitarli" (riga 3770 originale): prima restava lo schermo vuoto
 7175 PRINT "{clr}{down}Ti allontani senza farti vedere:":PRINT "{down}hai evitato";NM;"{left}";NM$;"!":PRINT "{down}{lgrn}Scontro evitato{wht}, prosegui il cammino."
 7176 GOSUB 50:GOSUB 50:FU=1:RETURN
+' --- "evitare l'imboscata" (riga 3100 originale): messaggio chiaro, non piu' lo schermo vuoto
+7177 PRINT "{clr}{down}Ti accorgi in tempo della trappola":PRINT "{down}e aggiri";NM;"{left}";IM$;"!":PRINT "{down}{lgrn}Imboscata evitata{wht}, prosegui il cammino."
+7178 GOSUB 50:GOSUB 50:FOR P=1 TO 5:GET P$:NEXT:GOTO 3140
