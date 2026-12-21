@@ -23,6 +23,7 @@
 !HOOK 4220 GOSUB 7140
 !HOOK 2670 GOSUB 7150
 !HOOK 2680 GOSUB 7160
+!HOOK 3770 GOTO 7175
 ' --- inizializzazione (a ogni nuova partita, prima della riga 10)
 7000 MV=1:POKE 56832,1:MP$="":POKE 56834,0:UA$="Spada":UB=0:UR$="Giubba imbottita":UR=0:GOTO 7001
 7001 U1$="Spada":U1=0:U2$="":U3$="":U4$="":UI=1:UY=0:UJ$="":UJ=0:UQ=0:UT=0:RETURN
@@ -49,3 +50,6 @@
 7150 POKE 56832,7:MP$="eroe":POKE 56834,1:RETURN
 7160 IF RF<=0 OR FO<=0 OR DE<=0 THEN POKE 56832,8:MP$="sei morto":POKE 56834,1
 7170 RETURN
+' --- "fuggire ed evitarli" (riga 3770 originale): prima restava lo schermo vuoto
+7175 PRINT "{clr}{down}Ti allontani senza farti vedere:":PRINT "{down}hai evitato";NM;"{left}";NM$;"!":PRINT "{down}{lgrn}Scontro evitato{wht}, prosegui il cammino."
+7176 GOSUB 50:GOSUB 50:FU=1:RETURN
