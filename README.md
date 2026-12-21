@@ -135,7 +135,7 @@ docs/
 | Motore JS (interprete BASIC + schermo C64), test con `node tools/selftest.js` | funzionante |
 | App nativa `native/` (C++17 + SDL3 statica): VM del P-code originale, schermo, launcher, salvataggi | fatto |
 | Sistema di mod: modulo P-code separato, agganci alle righe originali, registri per musica e immagini | fatto |
-| Espansione: pannello, illustrazioni, musica, nuove terre, missioni, mostri, armi | beta (0.2.0) |
+| Espansione: pannello, illustrazioni, musica, nuove terre, missioni, mostri, armi | beta (0.3.0) |
 | Versione Linux x86-64 | fatto |
 
 ## Compilare

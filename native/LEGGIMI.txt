@@ -1,4 +1,4 @@
-AVVENTURA 1 (FANTASY) - RECOMP  -  versione 0.2.0 beta
+AVVENTURA 1 (FANTASY) - RECOMP  -  versione 0.3.0 beta
 =====================================================
 
 Il gioco per Commodore 64 di A. Castellari, ricostruito per PC Windows.
@@ -44,16 +44,16 @@ L'ESPANSIONE
   con i loro bonus e le icone cliccabili di Filtro magico e Pane elfico.
 - Colonna sonora per due SID: cinque brani tranquilli che si alternano e
   cambiano a ogni giro; fanfara per le vittorie e tema della morte.
-- Nuove terre, raggiungibili dalla taverna (un viaggio per volta, al posto
-  della Carovana): Kho ai bordi della giungla, Kebir, la citta' del Sultano,
-  le Montagne del Tuono e la Palude dei Non Morti (queste due anche da Kho).
+- Nuove terre: in taverna l'opzione 6 propone ogni volta, a sorte, una
+  nuova avventura: Kho ai bordi della giungla, Kebir, la citta' del Sultano,
+  la scorta del pellegrino, le Montagne del Tuono o la Palude dei Non Morti
+  (queste due anche da Kho). La Carovana e il salvataggio restano.
 - Per mare si paga il passaggio o ci si arruola nella ciurma: niente fuga
   dai pirati, ma manovre navali decise dal tiro di dado.
 - Il Tempio di LYSS (riti e tre missioni), il Guaritore, l'Arena, il
   Mercato e le tre imprese del Sultano di Kebir. L'Arena apre un torneo
   ogni 4 settimane.
-- La missione segreta del Barone contro il Conte Movas e la scorta del
-  pellegrino Anselmo.
+- La missione segreta del Barone contro il Conte Movas.
 - Sulle Montagne del Tuono: il Passo dei Grifoni, il Troll delle nevi e
   i tre incarichi di Delfo, il vecchio saggio dei congegni meccanici.
   Chi li completa riceve la miscela al 2000%: da quel momento i viaggi
@@ -69,6 +69,8 @@ L'ESPANSIONE
   con la migliore, i bonus non si sommano. Si parte con Spada e Giubba
   imbottita; l'Armaiolo vende armi, armature e scudi e li rinforza una
   volta (parata massima 60%); il Fabbro magico vende tre spade con un nome.
+- Scheda del personaggio in una sola schermata, con oggetti e armi su due
+  colonne (in giallo l'arma in pugno, su sfondo bianco se benedetta).
 - I salvataggi dell'Espansione si caricano anche con le versioni future.
 
 

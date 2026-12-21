@@ -8,7 +8,7 @@ I numeri di riga sono quelli del listato decompilato.
 
 ---
 
-## 0. Stato del lavoro (versione 0.2.0-beta, Windows e Linux)
+## 0. Stato del lavoro (versione 0.3.0-beta, Windows e Linux)
 
 | Parte | Stato |
 |-------|-------|
