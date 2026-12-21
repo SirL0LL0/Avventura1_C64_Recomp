@@ -88,6 +88,13 @@ int main(int argc, char** argv) {
         }
         std::printf("%s|\n", s.c_str());
     }
+    // VMTEST_RVS=1: mappa delle celle in inverso (cifra esadecimale = colore), '.' le altre
+    if (std::getenv("VMTEST_RVS"))
+        for (int y = 0; y < 25; y++) {
+            std::string s = "R";
+            for (int x = 0; x < 40; x++) s += (scr.chars[y * 40 + x] & 0x80) ? "0123456789ABCDEF"[scr.colors[y * 40 + x] & 15] : '.';
+            std::printf("%s\n", s.c_str());
+        }
     std::printf("err=%s pc=%04X attesa_tasto=%d\n", vm.errorText().c_str(), vm.currentPC(), (int)vm.waitingKey());
     for (const Choice& c : detectChoices(scr))
         std::printf("scelta tasto=$%02X %s celle (%d,%d)-(%d,%d)\n", c.key, c.pad ? "[tastierino]" : "", c.x0, c.y0, c.x1, c.y1);
