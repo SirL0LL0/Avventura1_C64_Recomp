@@ -835,7 +835,7 @@ pic("malva", "malva", "La strega Malva", () => {
   const img = new Img(S, S);
   img.vgrad(0, 127, [0, 11, 5]); deadTree(img, 14, 128, 1.4); wisps(img, [[110, 30], [100, 70]]);
   const L = P.bust({ skin: [5, 13, 15], cloth: [0, 11, 5], hood: [0, 0, 11], hair: [0, 11, 12], hairStyle: "long", eyes: 5, bigNose: true, amulet: true, weapon: "staff", jaw: 17 });
-  L.ell(70, 46, 2, 2, 0);                                           // un occhio nero
+  L.rect(71, 47, 73, 49, 0); L.set(71, 47, 1);                      // occhio destro nero (iride del busto: 71-73, 47-49)
   img.put(L, 0, 0, 0);
   return img;
 });
