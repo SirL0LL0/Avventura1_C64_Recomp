@@ -31,6 +31,10 @@ elseif(UNIX AND NOT APPLE)
   # Linux: C++ incluso nell'eseguibile; X11, Wayland e audio li carica SDL all'avvio
   target_link_options(avventura1 PRIVATE -static-libgcc -static-libstdc++)
 endif()
+# la mod compilata va accanto all'eseguibile (mods/): ricopiata a ogni build
+add_custom_target(copia_mod ALL
+  COMMAND ${CMAKE_COMMAND} -E make_directory $<TARGET_FILE_DIR:avventura1>/mods
+  COMMAND ${CMAKE_COMMAND} -E copy_if_different ${CMAKE_CURRENT_SOURCE_DIR}/../mods/espansione.avm $<TARGET_FILE_DIR:avventura1>/mods/espansione.avm)
 endif()
 
 # test senza finestra: esegue la VM e stampa lo schermo come testo
