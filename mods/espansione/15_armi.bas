@@ -44,10 +44,3 @@
 9432 IF UO=3 THEN MB$=U3$:MX=U3
 9433 IF UO=4 THEN MB$=U4$:MX=U4
 9434 RETURN
-' --- scheda: le altre armi che porti
-9440 MB$="":IF U1$<>"" AND UI<>1 THEN MB$=MB$+", "+U1$
-9441 IF U2$<>"" AND UI<>2 THEN MB$=MB$+", "+U2$
-9442 IF U3$<>"" AND UI<>3 THEN MB$=MB$+", "+U3$
-9443 IF U4$<>"" AND UI<>4 THEN MB$=MB$+", "+U4$
-9444 IF MB$<>"" THEN PRINT "Altre armi: ";MID$(MB$,3)
-9445 RETURN

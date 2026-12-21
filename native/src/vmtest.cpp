@@ -45,6 +45,8 @@ int main(int argc, char** argv) {
     runFor(20000);
     for (int i = argStart; i < argc; i++) {
         std::string k = argv[i];
+        // --setstr VAR$=TESTO: imposta una stringa
+        if (k == "--setstr" && i + 1 < argc) { std::string kv = argv[++i]; auto eq = kv.find('='); vm.setString(kv.substr(0, eq), kv.substr(eq + 1)); continue; }
         if (k.rfind("--set", 0) == 0 && i + 1 < argc) { std::string kv = argv[++i]; auto eq = kv.find('='); vm.setNumber(kv.substr(0, eq), std::atof(kv.c_str() + eq + 1)); continue; }
         // --tapeout FILE / --tapein FILE: scrive l'ultimo salvataggio su file / lo mette sul nastro da caricare
         if (k == "--tapeout" && i + 1 < argc) { std::ofstream o(argv[++i], std::ios::binary); o << host.savedName << '\n' << host.saved; continue; }

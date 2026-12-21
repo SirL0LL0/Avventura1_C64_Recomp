@@ -9,10 +9,8 @@
 !HOOK 4160 GOSUB 7400
 !HOOK 3240 GOSUB 7410
 !HOOK 4600 GOSUB 7420
-!HOOK 470 GOSUB 7520
 !HOOK 1270 GOTO 7270
 !HOOK 1360 GOTO 7275
-!HOOK 450 GOTO 7285
 !HOOK 4420 GOSUB 7530
 !HOOK 4490 GOSUB 7540
 ' --- il bazar: quattro botteghe
@@ -31,7 +29,6 @@
 7283 IF MZ=100 THEN US$="Spada dei Re"
 7284 RETURN
 ' scheda del personaggio: la spada compare come arma (riga Arma), non tra gli oggetti
-7285 GOTO 460
 ' --- l'Armaiolo: armi (una per tipo), armature e scudi, rinforzi
 7300 PRINT "{clr}La bottega dell' {rvon}ARMAIOLO{rvof}":MP$="armaiolo":POKE 56834,1
 7301 PRINT "{down}{rvon}* 1 *{rvof} Armi":PRINT "{down}{rvon}* 2 *{rvof} Armature e scudi":PRINT "{down}{rvon}* 3 *{rvof} Rinforzare armatura e scudo":PRINT "{down}{rvon}* 4 *{rvof} Pane elfico +3 Ro (F3)  {yel}£ 300{wht}":PRINT "{down}{rvon}* 5 *{rvof} Grazie, tornero' piu' tardi"
@@ -108,13 +105,6 @@
 7421 IF RF>=RO THEN PRINT "{down}Non hai fame: Robustezza al massimo.":RETURN
 7422 UP=UP-1:RF=RF+3:IF RF>RO THEN RF=RO
 7423 POKE 56833,5:PRINT "{down}{lgrn}Mangi un Pane elfico: Ro";RF;"{left}/";RO;"{left}{wht}":RETURN
-' --- scheda del personaggio: equipaggiamento della mod
-7520 IF UA$="" THEN GOSUB 9400
-7521 PRINT "Arma: ";UA$;:IF UB>0 THEN PRINT " +";MID$(STR$(UB),2);"% attacco";
-7522 PRINT:GOSUB 9440:IF UR$<>"" THEN PRINT "Armatura: ";UR$;:IF UR>0 THEN PRINT " prot.";MID$(STR$(UR),2);
-7523 PRINT:IF UJ>0 THEN PRINT "Scudo: ";UJ$;" prot.";MID$(STR$(UJ),2)
-7524 IF UP>0 THEN PRINT UP;"pani elfici (F3)"
-7525 RETURN
 ' --- salvataggio esteso (in coda al file: i vecchi salvataggi restano validi)
 7530 PRINT#8,"MOD4":PRINT#8,UA$:PRINT#8,UB:PRINT#8,UR$:PRINT#8,UR:PRINT#8,UP:PRINT#8,UK:PRINT#8,MF:PRINT#8,MD:PRINT#8,MQ:PRINT#8,UM:PRINT#8,MR:PRINT#8,MT:PRINT#8,MG:PRINT#8,MJ:PRINT#8,MK
 7531 PRINT#8,UF:PRINT#8,UZ:PRINT#8,UG:PRINT#8,UH

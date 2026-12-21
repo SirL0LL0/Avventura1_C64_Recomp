@@ -10,7 +10,6 @@
 !HOOK 760 GOTO 9380
 !HOOK 900 GOTO 9385
 !HOOK 1620 GOTO 9390
-!HOOK 460 GOTO 9375
 ' --- il viaggio verso le Montagne (dalla taverna o da Kho)
 9210 TK=TK+2-UZ:POKE 56832,3:MP$="montagne del tuono":POKE 56834,1:PRINT "{clr}Sali per i sentieri delle Montagne":PRINT "del Tuono, tra rocce e tuoni lontani...":GOSUB 50:GOSUB 9395
 9211 IM$="":NM$="":GOSUB 3010:IF I<=3 THEN 9213
@@ -78,11 +77,6 @@
 9334 IF IN>=D6 THEN PRINT "{down}{lgrn}Gli racconti barzellette fino":PRINT "all'alba: il Troll ride... e diventa":PRINT "una statua di pietra !{wht}":POKE 56833,8:GOSUB 4580:GOTO 9336
 9335 PRINT "{down}Il Troll si annoia e ti attacca !":GOSUB 4580:MS$=LA$:LA$="Troll delle nevi":HS=0:GOSUB 3950:LA$=MS$
 9336 UH=1:DN=DN+1500:UP=UP+2:POKE 56832,7:MP$="montagne del tuono":POKE 56834,1:PRINT "{clr}{lgrn}Le pecore sono salve !{wht}":PRINT "{down}I pastori ti pagano £ 1500 e ti":PRINT "regalano 2 pani elfici al formaggio.":GOSUB 160:GOSUB 4580:GOTO 9220
-' --- gli oggetti della scheda (riga 460 originale): anche la miscela
-9375 IF UZ=1 THEN PRINT "la Miscela al 2000% (viaggi x2)"
-9376 IF UL=1 THEN PRINT "la Lanterna lunare"
-9377 K0=KA+KT+KF+KS+UZ+UL:IF K0=0 THEN PRINT "Nessuno"
-9378 GOTO 470
 ' --- la caccia (riga 760 originale): con la miscela meta' degli incontri sparisce
 9380 POKE 56832,3:MP$=LA$:POKE 56834,1:TK=TK+1:PRINT "{clr}Stai dirigendoti verso":PRINT "{down}";LB$:FU=0:IM$="":NM$=""
 9381 IF UZ=1 AND RND(0)<.5 THEN PRINT "{down}{yel}La miscela al 2000% ti fa volare:":PRINT "nessuno riesce a fermarti !{wht}":GOTO 780
