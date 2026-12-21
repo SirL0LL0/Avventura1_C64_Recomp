@@ -20,7 +20,7 @@ I numeri di riga sono quelli del listato decompilato.
 | Armi comuni, armature (contano nel duello e nella mischia), Pane elfico (F3), Armaiolo | fatto |
 | Salvataggi estesi e compatibili con quelli vecchi | fatto |
 | Ritratti per gruppi di nemici, imboscate e personaggi (maga, guerriero, avventuriero, pellegrino) | fatto (40 in tutto) |
-| Viaggi verso Kho e Kebir e scorta del pellegrino: in taverna ne compare uno alla volta (1 volta su 3) come offerta 3, al posto della Carovana | fatto |
+| Nuove avventure dalla taverna: l'opzione 6, sempre presente, propone a sorte Kho, Kebir, la scorta del pellegrino, le Montagne del Tuono o la Palude (Carovana e salvataggio restano) | fatto |
 | Tempio di LYSS: atrio con i riti della dea e le missioni della sacerdotessa (Calice, reliquie del santo, strega del Lago di Lava) | fatto |
 | Kebir: il banditore del Sultano al bazar con tre imprese (Scorpione gigante, tomba del Re Antico con le Mummie, Djinn della lampada); i mostri nuovi seguono le regole del duello originale (iniziale D = 95%) | fatto |
 | Viaggi per mare: passaggio a pagamento o lavoro nella ciurma; la ciurma non fugge dai pirati ma sceglie una manovra navale (Destrezza, Forza o Fortuna con il tiro di dado del gioco) e divide il bottino | fatto |

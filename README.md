@@ -43,7 +43,7 @@ programma originale, che resta invariato.
   fanfara per le vittorie e tema della morte.
 
 **Nuove terre e missioni**
-- Dalla taverna, un viaggio per volta al posto della Carovana: **Kho**, **Kebir** e la **scorta del pellegrino**.
+- In taverna l'opzione 6 propone ogni volta, a sorte, una delle nuove avventure: **Kho**, **Kebir**, la **scorta del pellegrino**, le **Montagne del Tuono** o la **Palude dei Non Morti** (la Carovana resta l'opzione 3, il salvataggio la 9).
 - **Per mare**: paghi il passaggio o ti arruoli nella ciurma; con la ciurma scegli una manovra navale
   (virare, balista, speronare) decisa dal tiro di dado.
 - **Tempio di LYSS** a Kho: riti della dea e tre missioni della sacerdotessa. C'è anche il Guaritore.

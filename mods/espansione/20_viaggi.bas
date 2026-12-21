@@ -3,22 +3,26 @@
 '   UK  arma benedetta (protegge dalle maledizioni, ferisce i non-morti)
 '   MF/MD  punti di Forza/Destrezza tolti dalle maledizioni (il Tempio li ridona)
 ' ============================================================================
-'   UV  offerta 3 della taverna: 0 la Carovana originale, 1 Kho, 2 Kebir, 3 il pellegrino
-'       (un solo viaggio per volta, a sorte, al posto della Carovana)
+'   UV  offerta 6 della taverna, sempre presente e a sorte: 1 Kho, 2 Kebir,
+'       3 il pellegrino, 4 Montagne del Tuono, 5 Palude dei Non Morti
 !HOOK 560 GOTO 7590
-!HOOK 680 GOTO 7605
 !HOOK 3430 GOTO 7695
-' --- le offerte della taverna (riga 560 originale, con la terza a sorte)
-7590 UV=0:IF INT(2*RND(0))=0 THEN UV=INT(5*RND(0))+1
-7591 PRINT "{clr}{up}{rvon}* 1 *{rvof} Un ";LA$;" che":PRINT "vive presso ";LB$:PRINT "terrorizza gli abitanti della regione ;":PRINT "taglia di {rvon}{yel}£";A9;"{left}{wht}{rvof} a chi lo uccidera'.":GOSUB 50:GOSUB 570:IF UV>0 THEN ON UV GOTO 7595,7596,7597,7598,7599
-7592 PRINT "{down}{rvon}* 3 *{rvof} Sta' per partire la Carovana":PRINT "che tutti i mesi si reca nella favolosa":PRINT "citta' di {rvon}{lgrn}Babbakesch{rvof}{wht} ,dove vengono fab-":PRINT "bricate armi e oggetti magici !":GOSUB 50:GOTO 620
-7595 PRINT "{down}{rvon}{lgrn}* 3 *{rvof}{wht} Parte una carovana di mercanti":PRINT "per {lgrn}Kho{wht}, villaggio ai bordi della":PRINT "giungla dove sorge il Tempio di LYSS.":PRINT "Due settimane di cammino.":GOSUB 50:GOTO 620
-7596 PRINT "{down}{rvon}{yel}* 3 *{rvof}{wht} Una nave mercantile salpa per":PRINT "{yel}Kebir{wht}, la citta' del Sultano: Arena e":PRINT "gran mercato: £ 400 o lavori a bordo,":PRINT "due settimane di mare.":GOSUB 50:GOTO 620
-7597 PRINT "{down}{rvon}{lblu}* 3 *{rvof}{wht} Fratello Anselmo, un pellegrino,":PRINT "cerca una scorta fino al Tempio di LYSS":PRINT "a Kho: 3 settimane, compenso £ 800.":GOSUB 50:GOTO 620
-7598 PRINT "{down}{rvon}{pur}* 3 *{rvof}{wht} Un vecchio saggio delle":PRINT "{pur}Montagne del Tuono{wht} cerca un aiuto":PRINT "per i suoi strani congegni.":PRINT "Due settimane di salita.":GOSUB 50:GOTO 620
-7599 PRINT "{down}{rvon}{grn}* 3 *{rvof}{wht} Un barcaiolo risale il fiume fino":PRINT "alla {grn}Palude dei Non Morti{wht}, dove una":PRINT "strega cerca avventurieri coraggiosi.":PRINT "Due settimane di fiume.":GOSUB 50:GOTO 620
-7605 IF N=3 AND UV>0 THEN ON UV GOTO 7620,7650,8900,9210,9600
-7606 ON N GOTO 760,1660,850,2090,690
+' --- le offerte della taverna (riga 560 originale): la Carovana resta, e la
+'     nuova offerta 6 propone sempre una delle avventure dell'espansione
+7580 PRINT "{down}{rvon}* 4 *{rvof} Il Barone Gudrund ingaggia":PRINT "mercenari: {yel}£ 1000{wht} per un mese.":GOSUB 50:IF RF<RO THEN PRINT "{down}{rvon}* 5 *{rvof} Riposare in taverna: +1 Ro a":PRINT "settimana, vitto e alloggio {pur}£ 100{wht}."
+7581 ON UV GOSUB 7595,7596,7597,7598,7599:GOSUB 50:PRINT "{down}{rvon}* 9 *{rvof} salvare l'avventura su nastro":IF RF<RO THEN PRINT "{up}{up}"
+7582 GOSUB 2760:IF N=9 THEN GOSUB 4390:GOTO 510
+7583 IF N>6 OR (N=5 AND RF>=RO) THEN PRINT "{up}{up}":GOTO 7582
+7584 IF N=6 THEN ON UV GOTO 7620,7650,8900,9210,9600
+7585 ON N GOTO 760,1660,850,2090,690
+7590 UV=INT(5*RND(0))+1
+7591 PRINT "{clr}{up}{rvon}* 1 *{rvof} Un ";LA$;" che":PRINT "vive presso ";LB$:PRINT "terrorizza gli abitanti della regione ;":PRINT "taglia di {rvon}{yel}£";A9;"{left}{wht}{rvof} a chi lo uccidera'.":GOSUB 50:GOSUB 570
+7592 PRINT "{down}{rvon}* 3 *{rvof} Parte la Carovana mensile per la":PRINT "favolosa {rvon}{lgrn}Babbakesch{rvof}{wht}, dove si fabbricano":PRINT "armi e oggetti magici !":GOSUB 50:GOTO 7580
+7595 PRINT "{down}{rvon}{lgrn}* 6 *{rvof}{wht} Carovana per {lgrn}Kho{wht}, villaggio del":PRINT "Tempio di LYSS: 2 settimane di cammino.":RETURN
+7596 PRINT "{down}{rvon}{yel}* 6 *{rvof}{wht} Una nave salpa per {yel}Kebir{wht}, citta'":PRINT "del Sultano: £ 400 o lavori a bordo.":RETURN
+7597 PRINT "{down}{rvon}{lblu}* 6 *{rvof}{wht} Fratello Anselmo cerca una scorta":PRINT "fino al Tempio di LYSS: £ 800.":RETURN
+7598 PRINT "{down}{rvon}{pur}* 6 *{rvof}{wht} Un saggio delle {pur}Montagne del":PRINT "Tuono{wht} cerca aiuto per i suoi congegni.":RETURN
+7599 PRINT "{down}{rvon}{grn}* 6 *{rvof}{wht} La strega della {grn}Palude dei Non":PRINT "Morti{wht} cerca avventurieri coraggiosi.":RETURN
 ' --- in cammino verso Kho: gli incontri del gioco originale
 7620 TK=TK+2-UZ:POKE 56832,3:MP$="kho":POKE 56834,1:PRINT "{clr}Ti incammini verso Kho, per i sentieri":PRINT "che costeggiano la giungla...":GOSUB 50:GOSUB 9395:IM$="":NM$="":GOSUB 3010:IF I<=3 THEN 7625
 7621 FU=0:GOSUB 3550
